@@ -2,7 +2,7 @@
 
 ## Overview
 
-AZRON Cheats is a premium gaming services platform specializing in Free Fire cheats and tools. The application is built as a full-stack web application featuring a dark-themed marketing website with product showcase sections for Android, PC, and iOS gaming platforms. The site emphasizes safety, undetectability, and professional quality of gaming enhancement tools, targeting Free Fire players across multiple platforms.
+AZRON Cheats is a complete e-commerce platform for Free Fire gaming cheats and tools. The application features a full-stack web application with dark gaming aesthetic, comprehensive cart functionality, Indian payment integration, cryptocurrency support, and automated order processing with Discord notifications. The platform showcases three main product categories: Android cheats, PC cheats (including AZRON BYPASS and AZRON EXTERNAL PANEL), and iOS solutions, targeting Free Fire players across all platforms.
 
 ## User Preferences
 
@@ -62,7 +62,22 @@ Preferred communication style: Simple, everyday language.
 - **ESBuild**: Fast JavaScript bundler for production builds
 - **TSX**: TypeScript execution engine for development server
 
-### Gaming Platform Integration
-- **Asset Management**: Static asset handling for gaming logos and branding materials
-- **Payment Processing**: Placeholder integration ready for payment gateway implementation
-- **Platform Detection**: Mobile-responsive design for cross-platform gaming audience
+### E-commerce & Gaming Integration
+- **Cart System**: Zustand-powered shopping cart with persistent state management
+- **Payment Processing**: Complete Indian payment integration (UPI, Paytm, PhonePe, GPay) and cryptocurrency support (Bitcoin, Ethereum, USDT)
+- **Order Management**: Automated order processing with payment verification, screenshot uploads, and Discord webhook notifications
+- **Product Catalog**: Three main categories - Android cheats (3 tiers), PC solutions (Original PC Cheats, AZRON BYPASS, AZRON EXTERNAL PANEL), and iOS plans
+- **Customer Communication**: Integrated WhatsApp (+91 9122406498), Telegram (@azroncheats), and Discord (1233107669980549253) support
+
+### Production Features
+- **Discord Integration**: Webhook URL configured for real-time order notifications
+- **File Upload System**: Multer-based payment proof handling with 5MB image upload limits
+- **Session Management**: PostgreSQL-based user sessions with secure authentication
+- **Mobile Responsive**: Gaming-focused design optimized for all devices
+- **SEO Ready**: Meta descriptions, Open Graph tags, and structured markup for search visibility
+
+### Deployment Status
+- **Ready for Production**: Complete full-stack application with no placeholders or mock data
+- **Environment Variables**: Configured for DATABASE_URL and optional Stripe integration
+- **Asset Management**: Optimized static file serving with proper caching headers
+- **Error Handling**: Comprehensive validation and user-friendly error messaging
