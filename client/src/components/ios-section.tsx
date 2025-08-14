@@ -6,9 +6,58 @@ export default function IOSSection() {
   };
 
   const plans = [
-    { duration: "🔑 1 Day", price: "$5.00", description: "Quick Trial Access", color: "blue", bgColor: "bg-gradient-to-r from-blue-500 to-blue-600" },
-    { duration: "🔑 7 Days", price: "$15.00", description: "Weekly Access", color: "purple", bgColor: "bg-gradient-to-r from-purple-500 to-purple-600", isPopular: true },
-    { duration: "🔑 31 Days", price: "$25.00", description: "Monthly Access", color: "green", bgColor: "bg-gradient-to-r from-green-500 to-green-600" }
+    { 
+      title: "Daily", 
+      price: "$6.99", 
+      duration: "24-hour access",
+      features: [
+        "Aimbot",
+        "ESP Wallhack", 
+        "No Recoil",
+        "No Spread",
+        "Radar Hack",
+        "Anti-Ban Protection",
+        "24-hour access"
+      ],
+      bgColor: "bg-dark-surface",
+      borderColor: "border-gray-700",
+      buttonColor: "bg-gradient-to-r from-purple-500 to-purple-600"
+    },
+    { 
+      title: "Monthly", 
+      price: "$26.99", 
+      duration: "30-day continuous access",
+      features: [
+        "Aimbot",
+        "ESP Wallhack", 
+        "No Recoil",
+        "No Spread",
+        "Radar Hack",
+        "Anti-Ban Protection",
+        "30-day continuous access"
+      ],
+      bgColor: "bg-dark-surface",
+      borderColor: "border-2 border-purple-500",
+      buttonColor: "bg-gradient-to-r from-purple-500 to-purple-600",
+      isBestValue: true
+    },
+    { 
+      title: "Weekly", 
+      price: "$17.99", 
+      duration: "7-day access",
+      features: [
+        "Aimbot",
+        "ESP Wallhack", 
+        "No Recoil",
+        "No Spread",
+        "Radar Hack",
+        "Anti-Ban Protection",
+        "7-day access"
+      ],
+      bgColor: "bg-dark-surface",
+      borderColor: "border-gray-700",
+      buttonColor: "bg-gradient-to-r from-purple-500 to-purple-600"
+    }
   ];
 
   return (
@@ -22,31 +71,42 @@ export default function IOSSection() {
           <p className="text-gray-400 text-lg">🍏 FREE FIRE AZRON CHEATS IOS</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {plans.map((plan, index) => (
             <div 
               key={index}
-              className={`bg-dark-surface rounded-2xl p-6 border ${plan.isPopular ? 'border-2 border-purple-500/50 hover:border-purple-500' : 'border-gray-800 hover:border-' + plan.color + '-500/50'} transition-all text-center ${plan.isPopular ? 'relative' : ''}`}
-              data-testid={`card-ios-plan-${plan.duration.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+              className={`${plan.bgColor} rounded-2xl p-6 ${plan.borderColor} hover:border-purple-500/70 transition-all text-center relative`}
+              data-testid={`card-ios-plan-${plan.title.toLowerCase()}`}
             >
-              {plan.isPopular && (
+              {plan.isBestValue && (
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold">
-                  POPULAR
+                  Best Value
                 </div>
               )}
-              <h4 className={`text-2xl font-bold text-${plan.color}-400 mb-4 ${plan.isPopular ? 'mt-2' : ''}`}>
-                {plan.duration}
+              
+              <h4 className={`text-2xl font-bold text-white mb-4 ${plan.isBestValue ? 'mt-2' : ''}`}>
+                {plan.title}
               </h4>
-              <div className="text-3xl font-bold text-white mb-2" data-testid={`text-price-${plan.duration.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}>
+              
+              <div className="text-4xl font-bold text-white mb-6" data-testid={`text-price-${plan.title.toLowerCase()}`}>
                 {plan.price}
               </div>
-              <div className="text-gray-400 mb-6">{plan.description}</div>
+
+              <ul className="space-y-3 mb-8 text-left">
+                {plan.features.map((feature, featureIndex) => (
+                  <li key={featureIndex} className="flex items-center text-gray-300" data-testid={`feature-${index}-${featureIndex}`}>
+                    <i className="fas fa-check text-green-400 mr-3 text-sm"></i>
+                    <span className={feature.includes('Aimbot') || feature.includes('ESP') || feature.includes('No Recoil') || feature.includes('No Spread') || feature.includes('Radar') || feature.includes('Anti-Ban') ? 'text-blue-400' : ''}>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
               <Button
-                onClick={() => handlePurchase(plan.duration)}
-                className={`w-full ${plan.bgColor} py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-${plan.color}-500/25 transition-all`}
-                data-testid={`button-purchase-${plan.duration.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                onClick={() => handlePurchase(plan.title)}
+                className={`w-full ${plan.buttonColor} py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-purple-500/25 transition-all text-white`}
+                data-testid={`button-purchase-${plan.title.toLowerCase()}`}
               >
-                Purchase Now
+                Add to Cart
               </Button>
             </div>
           ))}
