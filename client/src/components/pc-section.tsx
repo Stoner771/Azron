@@ -1,8 +1,34 @@
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/lib/cart-store";
+import { useToast } from "@/hooks/use-toast";
+import type { CartItem } from "@shared/cart-schema";
 
 export default function PCSection() {
-  const handlePurchase = (plan: string) => {
-    alert(`Payment integration coming soon! Contact support for manual purchase of ${plan}.`);
+  const { addItem } = useCartStore();
+  const { toast } = useToast();
+
+  const handleAddToCart = (plan: any) => {
+    const cartItem: CartItem = {
+      id: `pc-${plan.duration.toLowerCase().replace(' ', '-')}`,
+      title: `PC Cheats - ${plan.duration}`,
+      price: plan.priceINR,
+      platform: "pc",
+      duration: plan.duration,
+      features: [
+        "AIMSILENT & AIMBOT Functions", 
+        "BRUTAL MENU Features", 
+        "ESP Functions", 
+        "EXTRA & SUPPORT Tools",
+        "32 & 64 BIT Emulator Support"
+      ],
+      quantity: 1
+    };
+    
+    addItem(cartItem);
+    toast({
+      title: "Added to Cart",
+      description: `PC Cheats ${plan.duration} has been added to your cart`,
+    });
   };
 
   const pricingPlans = [
@@ -82,11 +108,11 @@ export default function PCSection() {
                 </div>
                 <div className="text-gray-400 text-sm">{plan.priceUSD}</div>
                 <Button
-                  onClick={() => handlePurchase(plan.duration)}
+                  onClick={() => handleAddToCart(plan)}
                   className={`w-full mt-4 ${plan.bgColor} ${plan.textColor} py-2 rounded-lg font-semibold hover:opacity-80 transition-all`}
                   data-testid={`button-buy-${plan.duration.toLowerCase().replace(' ', '-')}`}
                 >
-                  Buy Now
+                  Add to Cart
                 </Button>
               </div>
             ))}

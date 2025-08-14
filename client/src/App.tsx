@@ -5,11 +5,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import NotFound from "@/pages/not-found";
+import CartSidebar from "@/components/cart-sidebar";
+import Checkout from "@/pages/checkout";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/checkout" component={Checkout} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -21,6 +24,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <CartSidebar />
       </TooltipProvider>
     </QueryClientProvider>
   );

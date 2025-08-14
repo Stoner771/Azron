@@ -1,8 +1,28 @@
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/lib/cart-store";
+import { useToast } from "@/hooks/use-toast";
+import type { CartItem } from "@shared/cart-schema";
 
 export default function IOSSection() {
-  const handlePurchase = (plan: string) => {
-    alert(`Payment integration coming soon! Contact support for manual purchase of ${plan}.`);
+  const { addItem } = useCartStore();
+  const { toast } = useToast();
+
+  const handleAddToCart = (plan: any) => {
+    const cartItem: CartItem = {
+      id: `ios-${plan.title.toLowerCase()}`,
+      title: plan.title,
+      price: plan.price,
+      platform: "ios",
+      duration: plan.duration,
+      features: plan.features,
+      quantity: 1
+    };
+    
+    addItem(cartItem);
+    toast({
+      title: "Added to Cart",
+      description: `${plan.title} plan has been added to your cart`,
+    });
   };
 
   const plans = [
@@ -102,7 +122,7 @@ export default function IOSSection() {
               </ul>
 
               <Button
-                onClick={() => handlePurchase(plan.title)}
+                onClick={() => handleAddToCart(plan)}
                 className={`w-full ${plan.buttonColor} py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-purple-500/25 transition-all text-white`}
                 data-testid={`button-purchase-${plan.title.toLowerCase()}`}
               >

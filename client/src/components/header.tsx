@@ -1,5 +1,6 @@
 import { useState } from "react";
 import azronLogo from "@assets/755010605629e0ab18d7df7497652053_1755190618297.webp";
+import CartButton from "./cart-button";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -53,6 +54,7 @@ export default function Header() {
             >
               iOS
             </button>
+            <CartButton />
             <button 
               className="bg-gradient-to-r from-electric-blue to-neon-blue px-6 py-2 rounded-lg font-semibold hover:shadow-lg hover:shadow-electric-blue/25 transition-all"
               data-testid="button-discord"

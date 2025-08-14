@@ -1,4 +1,7 @@
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/lib/cart-store";
+import { useToast } from "@/hooks/use-toast";
+import type { CartItem } from "@shared/cart-schema";
 
 interface ProductCardProps {
   title: string;
@@ -12,7 +15,7 @@ interface ProductCardProps {
   buttonColor: string;
   borderColor?: string;
   isPremium?: boolean;
-  onPurchase: () => void;
+  platform: "android" | "pc" | "ios";
 }
 
 export default function ProductCard({
@@ -24,8 +27,28 @@ export default function ProductCard({
   buttonColor,
   borderColor,
   isPremium = false,
-  onPurchase
+  platform
 }: ProductCardProps) {
+  const { addItem } = useCartStore();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    const cartItem: CartItem = {
+      id: `${platform}-${title.toLowerCase().replace(/\s+/g, '-')}`,
+      title,
+      price,
+      platform,
+      duration,
+      features,
+      quantity: 1
+    };
+    
+    addItem(cartItem);
+    toast({
+      title: "Added to Cart",
+      description: `${title} has been added to your cart`,
+    });
+  };
   const cardClass = isPremium 
     ? "bg-dark-surface rounded-2xl p-6 border-2 border-yellow-500/50 hover:border-yellow-500 transition-all group hover:shadow-xl hover:shadow-yellow-500/20 relative overflow-hidden"
     : `bg-dark-surface rounded-2xl p-6 border border-gray-800 ${borderColor ? `hover:${borderColor}/50` : 'hover:border-electric-blue/50'} transition-all group hover:shadow-xl hover:shadow-electric-blue/10`;
@@ -66,11 +89,11 @@ export default function ProductCard({
       </ul>
 
       <Button 
-        onClick={onPurchase}
+        onClick={handleAddToCart}
         className={`w-full ${buttonColor} py-3 rounded-xl font-bold hover:shadow-lg transition-all transform group-hover:scale-105`}
         data-testid={`button-purchase-${title.toLowerCase().replace(/\s+/g, '-')}`}
       >
-        Purchase Now
+        Add to Cart
       </Button>
     </div>
   );

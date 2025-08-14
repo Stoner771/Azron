@@ -1,9 +1,6 @@
 import ProductCard from "./product-card";
 
 export default function AndroidSection() {
-  const handlePurchase = (product: string) => {
-    alert(`Payment integration coming soon! Contact support for manual purchase of ${product}.`);
-  };
 
   const products = [
     {
@@ -74,7 +71,7 @@ export default function AndroidSection() {
               buttonColor={product.buttonColor}
               borderColor={product.borderColor}
               isPremium={product.isPremium}
-              onPurchase={() => handlePurchase(product.title)}
+              platform="android"
             />
           ))}
         </div>
